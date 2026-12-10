@@ -5,7 +5,7 @@ try {
   await pool.query(schema)
   const { rows } = await pool.query(
     `SELECT table_name FROM information_schema.tables
-     WHERE table_schema = 'public' AND table_name IN ('ikrar', 'materi') ORDER BY table_name`
+     WHERE table_schema = 'public' AND table_name IN ('ikrar', 'materi','hasil_simulasi','soal_kuis','hasil_kuis') ORDER BY table_name`
   )
   console.log('Migrasi selesai. Tabel tersedia:', rows.map(r => r.table_name).join(', '))
 } catch (e) {

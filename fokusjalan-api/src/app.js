@@ -5,6 +5,8 @@ import { query } from './db.js'
 import ikrar from './routes/ikrar.js'
 import materi from './routes/materi.js'
 import admin from './routes/admin.js'
+import reaksi from './routes/reaksi.js'
+import kuis from './routes/kuis.js'
 
 const app = express()
 
@@ -25,6 +27,8 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api/ikrar', ikrar)
 app.use('/api/materi', materi)
 app.use('/api/admin', admin)
+app.use('/api/reaksi', reaksi)
+app.use('/api/kuis', kuis)
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint tidak ditemukan.' }))
 
