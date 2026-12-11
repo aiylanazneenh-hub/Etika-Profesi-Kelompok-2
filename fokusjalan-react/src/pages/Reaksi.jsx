@@ -1,4 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
+import { api } from '../api'
+import { simpanHasil } from '../sesi'
+import StatusSimpan from '../components/StatusSimpan'
 
 /* ---------- Layar simulasi (fullscreen) ---------- */
 function Sim({ ronde, notif, onDone, onClose }) {
@@ -109,13 +112,20 @@ function Sim({ ronde, notif, onDone, onClose }) {
 /* ---------- Halaman ---------- */
 export default function Reaksi() {
   const [a, setA] = useState(null); const [b, setB] = useState(null); const [run, setRun] = useState(0)
+  const [status, setStatus] = useState(''); const [stat, setStat] = useState(null)
   const active = run > 0
   useEffect(() => {                              // fullscreen sungguhan (jika browser mendukung)
     if (active) document.documentElement.requestFullscreen?.().catch(() => {})
     else if (document.fullscreenElement) document.exitFullscreen?.()
   }, [active])
 
-  const done = m => { if (run === 1) { setA(m); setRun(2) } else { setB(m); setRun(0) } }
+  const done = async m => {
+    if (run === 1) { setA(m); setRun(2); return }
+    setB(m); setRun(0)
+    const ke = x => Math.min(60000, Math.max(0, Math.round(x)))   // batas yang diterima server
+    setStatus(await simpanHasil('reaksi', { r1: ke(a), r2: ke(m) }))
+    api.statsReaksi().then(setStat).catch(() => {})
+  }
   const sel = a != null && b != null ? b - a : null
   return (
     <section className="page dark">
@@ -123,7 +133,7 @@ export default function Reaksi() {
         <p className="eyebrow">Simulasi waktu reaksi</p>
         <h2 className="h2">Seberapa cepat kamu mengerem saat lampu merah?</h2>
         <p className="light">Dua ronde: pertama tanpa gangguan, kedua dengan notifikasi HP yang masuk di tengah perjalanan. Tahan GAS, lalu REM begitu lampu berubah merah.</p>
-        <button className="pill lg" onClick={() => { setA(null); setB(null); setRun(1) }}>{a != null || b != null ? 'Ulangi simulasi' : 'Mulai simulasi'}</button>
+        <button className="pill lg" onClick={() => { setA(null); setB(null); setStatus(''); setStat(null); setRun(1) }}>{a != null || b != null ? 'Ulangi simulasi' : 'Mulai simulasi'}</button>
         {(a != null || b != null) && (
           <>
             <div className="grid2" style={{ marginTop: 28 }}>
@@ -131,6 +141,10 @@ export default function Reaksi() {
               <div className="cd"><small>Ronde 2: dengan notifikasi</small><div className="ms">{b ?? '-'} ms</div></div>
             </div>
             {sel != null && <p className="hasil">{sel > 0 ? `Dengan notifikasi, reaksimu ${sel} ms lebih lambat. Pada 40 km/jam, itu setara ±${Math.round(sel / 1000 * 40 / 3.6)} meter tambahan sebelum mulai mengerem.` : `Kali ini reaksimu ${Math.abs(sel)} ms lebih cepat. Coba ulangi beberapa kali: gangguan tetap berisiko di jalan nyata.`}</p>}
+            {sel != null && <StatusSimpan status={status} kelas="light" />}
+            {stat && stat.total_percobaan > 0 && (
+              <p className="light">Rata-rata semua pengunjung ({stat.total_percobaan} percobaan): ronde 1 {Number(stat.rata_rata_ronde_1)} ms, ronde 2 {Number(stat.rata_rata_ronde_2)} ms.</p>
+            )}
           </>
         )}
       </div>

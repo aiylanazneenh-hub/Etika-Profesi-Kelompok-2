@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { api } from '../api'
+import { setIkrarId, ikrarId, kirimTertunda } from '../sesi'
 
 // ✏️ EDIT ISI IKRAR DI SINI (dipakai di kartu layar DAN gambar yang diunduh)
 const JANJI = [
@@ -8,7 +10,7 @@ const JANJI = [
   'Ingat bahwa ada keluarga yang menunggu saya pulang dengan selamat.',
 ]
 
-const tgl = () => new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })
+const tgl = d => (d ? new Date(d) : new Date()).toLocaleDateString('id-ID', { dateStyle: 'long' })
 
 // menulis teks panjang dengan pindah baris otomatis, mengembalikan posisi y berikutnya
 function bungkus(x, teks, px, py, lebar, tinggi) {
@@ -23,7 +25,7 @@ function bungkus(x, teks, px, py, lebar, tinggi) {
 }
 
 // gambar PNG untuk diunduh / dibagikan
-function gambar(nama) {
+function gambar(nama, tanggal) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350
   const x = c.getContext('2d')
   const g = x.createLinearGradient(0, 0, 1080, 1350)
@@ -41,23 +43,57 @@ function gambar(nama) {
     x.fillStyle = '#f0ae1f'; x.fillText(`${i + 1}.`, 80, y)
     x.fillStyle = '#fff'; y = bungkus(x, j, 140, y, 860, 58) + 22
   })
-  x.fillStyle = '#d4d4d8'; x.font = '36px sans-serif'; x.fillText(tgl(), 80, 1260)
+  x.fillStyle = '#d4d4d8'; x.font = '36px sans-serif'; x.fillText(tanggal, 80, 1260)
   return new Promise(r => c.toBlob(r, 'image/png'))
 }
 
-export default function Ikrar() {
+// arg = id ikrar dari tautan bagikan (#ikrar/12)
+export default function Ikrar({ arg }) {
   const [nama, setNama] = useState(''); const [ok, setOk] = useState(false); const [kartu, setKartu] = useState(null)
-  const [info, setInfo] = useState('')
+  const [kartuId, setKartuId] = useState(null); const [tanggal, setTanggal] = useState('')
+  const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false); const [total, setTotal] = useState(null)
+
+  const muatTotal = () => api.statsIkrar().then(s => setTotal(s.total)).catch(() => {})
+  useEffect(() => { muatTotal() }, [])
+
+  // Dibuka lewat tautan bagikan: tampilkan kartu milik pembuat tautan
+  useEffect(() => {
+    if (!arg) return
+    let batal = false
+    api.ambilIkrar(arg)
+      .then(d => { if (!batal) { setKartu(d.nama); setKartuId(d.id); setTanggal(tgl(d.created_at)) } })
+      .catch(e => { if (!batal) setInfo(e.status === 404 ? 'Kartu ikrar tidak ditemukan.' : e.message) })
+    return () => { batal = true }
+  }, [arg])
+
+  const buat = async () => {
+    const n = nama.trim()
+    if (kartuId && kartu === n && ikrarId() === kartuId) return   // kartu yang sama, jangan simpan dobel
+    setBusy(true); setInfo('')
+    try {
+      const d = await api.simpanIkrar(n)
+      setIkrarId(d.id); setKartu(d.nama); setKartuId(d.id); setTanggal(tgl(d.created_at))
+      muatTotal()
+      const ikut = await kirimTertunda()
+      if (ikut.length) setInfo(`Hasil ${ikut.map(j => (j === 'reaksi' ? 'uji reaksi' : 'kuis')).join(' dan ')} yang kamu kerjakan tadi ikut tersimpan.`)
+    } catch (e) {
+      if (e.status === 0) {   // server tidak terjangkau: kartu tetap bisa dibuat
+        setKartu(n); setKartuId(null); setTanggal(tgl())
+        setInfo('Server tidak terhubung. Kartu dibuat, tetapi ikrarmu belum tercatat.')
+      } else setInfo(e.message)
+    } finally { setBusy(false) }
+  }
   const unduh = async () => {
-    const b = await gambar(kartu); const a = document.createElement('a')
+    const b = await gambar(kartu, tanggal); const a = document.createElement('a')
     a.href = URL.createObjectURL(b); a.download = 'ikrar-fokusjalan.png'; a.click()
   }
   const bagikan = async () => {
-    const text = `Saya, ${kartu}, berjanji fokus di jalan. Ayo ikut berikrar di FokusJalan!`
+    const tautan = kartuId ? `${location.origin}${location.pathname}#ikrar/${kartuId}` : location.origin
+    const text = `Saya, ${kartu}, berjanji fokus di jalan. Ayo ikut berikrar di FokusJalan! ${tautan}`
     try {
-      const file = new File([await gambar(kartu)], 'ikrar.png', { type: 'image/png' })
+      const file = new File([await gambar(kartu, tanggal)], 'ikrar.png', { type: 'image/png' })
       if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text })
-      if (navigator.share) return await navigator.share({ text, url: location.origin })
+      if (navigator.share) return await navigator.share({ text, url: tautan })
       await navigator.clipboard.writeText(text); setInfo('Teks ikrar disalin. Tempel di media sosialmu!')
     } catch { /* dibatalkan pengguna */ }
   }
@@ -67,10 +103,12 @@ export default function Ikrar() {
         <div>
           <h2 className="h2">Ikrar berkendara aman</h2>
           <p>Janji pada dirimu sendiri, lalu bagikan kartunya supaya temanmu ikut.</p>
+          {total != null && <p className="muted"><small>{total} orang sudah berikrar.</small></p>}
           <label className="lbl">Namamu</label>
           <input className="input" placeholder="Nama" value={nama} onChange={e => setNama(e.target.value)} />
           <label className="chk"><input type="checkbox" checked={ok} onChange={e => setOk(e.target.checked)} /> Saya berjanji tidak memakai ponsel saat berkendara.</label>
-          <button className="pill dark" disabled={!ok || !nama.trim()} onClick={() => { setKartu(nama.trim()); setInfo('') }}>Buat Kartu Ikrar</button>
+          <button className="pill dark" disabled={!ok || !nama.trim() || busy} onClick={buat}>{busy ? 'Menyimpan...' : 'Buat Kartu Ikrar'}</button>
+          {!kartu && info && <p className="muted"><small>{info}</small></p>}
         </div>
 
         {/* KARTU DI LAYAR */}
@@ -78,7 +116,7 @@ export default function Ikrar() {
           <b className="kartu-logo">FokusJalan</b>
           <h3 className="kartu-judul">Saya, <u>{kartu || '[Nama pengunjung]'}</u>, berjanji:</h3>
           <ol>{JANJI.map((j, i) => <li key={i}>{j}</li>)}</ol>
-          <small>{kartu ? tgl() : '[Tanggal]'}</small>
+          <small>{kartu ? tanggal : '[Tanggal]'}</small>
         </div>
       </div>
       {kartu && (

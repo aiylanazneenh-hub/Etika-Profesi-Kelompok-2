@@ -6,7 +6,7 @@ const r = Router()
 
 r.get('/soal', aman(async (_req, res) => {
   const { rows } = await query(`
-    SELECT id, pertanyaan, pilihan, penjelasan
+    SELECT id, pertanyaan, pilihan, jawaban_benar, penjelasan
     FROM soal_kuis
     ORDER BY id ASC`)
 
