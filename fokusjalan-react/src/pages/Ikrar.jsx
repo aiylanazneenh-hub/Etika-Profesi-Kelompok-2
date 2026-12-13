@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { setIkrarId, ikrarId, kirimTertunda } from '../sesi'
 
-// ✏️ EDIT ISI IKRAR DI SINI (dipakai di kartu layar DAN gambar yang diunduh)
+// edit isi ikrar disini
 const JANJI = [
   'Tidak menggunakan HP saat berkendara.',
   'Fokus pada jalan demi keselamatan diri sendiri dan orang lain.',

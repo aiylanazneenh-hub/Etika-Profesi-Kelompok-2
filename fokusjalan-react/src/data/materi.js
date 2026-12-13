@@ -3,11 +3,11 @@ export const distraksi = [
   { t: 'Manual', d: 'Tangan lepas dari kemudi untuk memegang dan mengetik.' },
   { t: 'Kognitif', d: 'Pikiran sibuk (multitasking), jadi lalu lintas terlihat tetapi tidak diproses.' },
 ]
-// TODO tim: isi `sumber` dengan referensi valid (jurnal / lembaga keselamatan). Tampil otomatis kalau tidak kosong.
+// `sumber` tampil otomatis kalau tidak kosong. Format tautan: 'Nama sumber | https://alamat'.
 export const mitos = [
-  { m: '"Hands-free pasti aman."', f: 'Tangan memang di kemudi, tetapi pikiran tetap terbagi. Percakapan di telepon tetap mengalihkan perhatian dari lalu lintas.', sumber: '' },
-  { m: '"Cuma sebentar, pasti aman."', f: 'Pada 40 km/jam, 3 detik melihat layar berarti ±33 meter ditempuh tanpa pengawasan.', sumber: '' },
-  { m: '"Saya bisa multitasking."', f: 'Otak berpindah fokus bergantian, bukan memproses dua hal sekaligus. Akibatnya reaksi melambat.', sumber: '' },
+  { m: '"Hands-free pasti aman."', f: 'Tangan memang di kemudi, tetapi pikiran tetap terbagi. Percakapan di telepon tetap mengalihkan perhatian dari lalu lintas.', sumber: 'CDC/NIOSH: Distracted Driving at Work | https://www.cdc.gov/niosh/motor-vehicle/distracted-driving/' },
+  { m: '"Cuma sebentar, pasti aman."', f: 'Pada 40 km/jam, 3 detik melihat layar berarti ±33 meter ditempuh tanpa pengawasan.', sumber: 'Perhitungan sendiri: jarak = kecepatan × waktu' },
+  { m: '"Saya bisa multitasking."', f: 'Otak berpindah fokus bergantian, bukan memproses dua hal sekaligus. Akibatnya reaksi melambat.', sumber: 'WHO: Mobile phone use, a growing problem of driver distraction | https://www.who.int/publications/i/item/mobile-phone-use-a-growing-problem-of-driver-distraction' },
 ]
 // TODO tim: verifikasi bunyi pasal ke teks resmi sebelum dikumpulkan.
 export const aturan = {
