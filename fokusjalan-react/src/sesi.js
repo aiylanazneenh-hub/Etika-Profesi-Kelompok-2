@@ -1,5 +1,3 @@
-// Menghubungkan hasil Reaksi/Kuis dengan ikrar pengunjung.
-// Backend mewajibkan ikrar_id, tetapi di aplikasi ikrar dibuat paling akhir. Jadi:
 //  - id ikrar disimpan di localStorage setelah pengunjung berikrar
 //  - hasil yang dikerjakan SEBELUM berikrar ditahan, lalu dikirim otomatis begitu ikrar dibuat
 import { api, ApiError } from './api'

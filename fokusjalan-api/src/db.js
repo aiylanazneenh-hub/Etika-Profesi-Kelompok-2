@@ -2,7 +2,7 @@ import 'dotenv/config'
 import pg from 'pg'
 
 if (!process.env.DATABASE_URL) {
-  console.error('DATABASE_URL belum diisi. Salin .env.example menjadi .env lalu isi connection string Supabase.')
+  console.error('DATABASE_URL belum diisi. Isi connection string Supabase.')
   process.exit(1)
 }
 

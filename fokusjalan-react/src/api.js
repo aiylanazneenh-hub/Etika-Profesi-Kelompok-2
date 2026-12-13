@@ -1,6 +1,3 @@
-// Klien API FokusJalan. Alamat dasar:
-//  - dev: '/api' (diteruskan Vite ke backend, lihat vite.config.js)
-//  - produksi: isi VITE_API_URL, mis. https://api-kamu.com/api
 const BASE = import.meta.env?.VITE_API_URL || '/api'
 
 export class ApiError extends Error {

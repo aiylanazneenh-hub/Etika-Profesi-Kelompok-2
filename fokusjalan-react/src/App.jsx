@@ -1,5 +1,3 @@
-// FILE BERSAMA: router hash sederhana. Tiap fitur = 1 halaman; beranda hanya beranda.
-// Hash boleh membawa 1 argumen: #ikrar/12 membuka kartu ikrar nomor 12 (dikirim ke halaman sebagai prop `arg`).
 import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Beranda from './pages/Beranda'

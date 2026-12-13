@@ -1,7 +1,3 @@
-// Pelengkap tampilan Materi: ikon + tautan sumber. Dicocokkan lewat JUDUL kartu (Visual / Manual / Kognitif),
-// jadi tetap jalan baik data materi datang dari database maupun dari data/materi.js.
-// Semua tautan di bawah sudah dibuka & dicek isinya. Tambah/ganti sumber di sini kapan saja.
-
 const CDC = { label: 'CDC: Distracted Driving', url: 'https://www.cdc.gov/distracted-driving/about/' }
 const NIOSH = { label: 'CDC/NIOSH: Distracted Driving at Work', url: 'https://www.cdc.gov/niosh/motor-vehicle/distracted-driving/' }
 const WHO = { label: 'WHO: Mobile phone use, a growing problem of driver distraction', url: 'https://www.who.int/publications/i/item/mobile-phone-use-a-growing-problem-of-driver-distraction' }

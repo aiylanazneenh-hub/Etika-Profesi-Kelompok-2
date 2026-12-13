@@ -1,4 +1,3 @@
-// Definisi tabel milik Orang 1 (ikrar & materi).
 // Semua statement memakai IF NOT EXISTS, jadi aman dijalankan berulang kali.
 export const schema = `
 CREATE TABLE IF NOT EXISTS ikrar (

@@ -20,7 +20,6 @@ r.post('/', aman(async (req, res) => {
     throw new ErrorHttp(400, 'Data simulasi tidak valid.')
   }
 
-  // Pastikan ikrar milik pengunjung tersedia
   const user = await query('SELECT id FROM ikrar WHERE id = $1',[ikrar_id])
 
   if (!user.rows[0]) {

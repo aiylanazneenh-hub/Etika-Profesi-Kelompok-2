@@ -3,7 +3,6 @@ import * as bawaan from '../data/materi'
 import { api } from '../api'
 import { tambahanDistraksi, sumberAturan } from '../data/materiTambahan'
 
-// Sumber mitos dari database berupa teks. Format tautan: "Nama sumber | https://alamat". Teks biasa tetap tampil apa adanya.
 function TeksSumber({ teks }) {
   const [label, url] = teks.split('|').map(t => t.trim())
   if (!url || !/^https?:\/\//.test(url)) return teks
