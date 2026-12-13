@@ -81,12 +81,13 @@ try {
     const r = await pool.query(
       `INSERT INTO materi (jenis, judul, isi, sumber, urutan)
        VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (jenis, judul) DO NOTHING`,
+       ON CONFLICT (jenis, judul) DO UPDATE
+         SET isi = EXCLUDED.isi, sumber = EXCLUDED.sumber, urutan = EXCLUDED.urutan, updated_at = now()`,
       b
     )
     baru += r.rowCount
   }
-  console.log(`Seed selesai. ${baru} baris baru, ${baris.length - baru} sudah ada.`)
+  console.log(`Seed selesai. ${baru} baris diproses (baru atau diperbarui) dari ${baris.length}.`)
  
     let soalBaru = 0
 
