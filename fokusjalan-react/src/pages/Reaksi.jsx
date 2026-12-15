@@ -7,13 +7,14 @@ import StatusSimpan from '../components/StatusSimpan'
 function Sim({ ronde, notif, onDone, onClose }) {
   const [ph, setPh] = useState('ready')      // ready | drive | red | early | done
   const [speed, setSpeed] = useState(0)
-  const [showN, setShowN] = useState(false)
+  const [showN, setShowN] = useState(false)     // notif 1 (atas)
+  const [showN2, setShowN2] = useState(false)   // notif 2 (samping pedal)
   const [gasOn, setGasOn] = useState(false)
   const [ms, setMs] = useState(null)
   const R = useRef({ ph: 'ready', gas: false, brake: false, speed: 0, tRed: 0 })
   const T = useRef({}); const ctx = useRef(null)
   const go = p => { R.current.ph = p; setPh(p) }
-  const clear = () => { clearTimeout(T.current.red); clearTimeout(T.current.n) }
+  const clear = () => { ['red', 'n', 'nh', 'n2'].forEach(k => clearTimeout(T.current[k])) }
 
   const ding = () => {                          // bunyi notifikasi (Web Audio, tanpa file)
     const c = ctx.current; if (!c) return
@@ -38,7 +39,13 @@ function Sim({ ronde, notif, onDone, onClose }) {
     go('drive')
     const D = 3000 + Math.random() * 3000
     T.current.red = setTimeout(() => { r.tRed = performance.now(); go('red') }, D)
-    if (notif) T.current.n = setTimeout(() => { setShowN(true); ding() }, D - 500)
+    if (notif) {
+      // notif 1: di atas layar, muncul lebih awal lalu hilang
+      T.current.n = setTimeout(() => { setShowN(true); ding() }, D - 2200)
+      T.current.nh = setTimeout(() => setShowN(false), D - 800)
+      // notif 2: di samping pedal, muncul cepat (500 ms) sebelum lampu merah
+      T.current.n2 = setTimeout(() => { setShowN2(true); ding() }, D - 500)
+    }
   }
   const gasUp = () => { R.current.gas = false; setGasOn(false) }
   const rem = () => {
@@ -48,7 +55,7 @@ function Sim({ ronde, notif, onDone, onClose }) {
   }
   const ulang = () => {
     clear(); Object.assign(R.current, { gas: false, brake: false, speed: 0 })
-    setSpeed(0); setShowN(false); setGasOn(false); setMs(null); go('ready')
+    setSpeed(0); setShowN(false); setShowN2(false); setGasOn(false); setMs(null); go('ready')
   }
 
   useEffect(() => {                              // fisika sederhana kecepatan
@@ -80,6 +87,11 @@ function Sim({ ronde, notif, onDone, onClose }) {
       <div className={'banner ' + (showN ? 'show' : '')}>
         <span style={{ fontSize: 52 }}>💬</span>
         <div><b>Bro</b><small>Lagi di mana? Bales dong...</small></div>
+      </div>
+
+      <div className={'notif-s ' + (showN2 ? 'show' : '')}>
+        <span style={{ fontSize: 40 }}>💬</span>
+        <div><b>Bro</b><small>Woy, kok gak dibales?</small></div>
       </div>
 
       <div className="tl"><i className={'r ' + (lamp === 'r' ? 'on' : '')} /><i className={'g ' + (lamp === 'g' ? 'on' : '')} /></div>

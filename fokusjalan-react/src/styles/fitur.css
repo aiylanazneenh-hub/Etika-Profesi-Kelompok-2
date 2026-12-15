@@ -26,3 +26,7 @@
 .pedal{flex:1;height:clamp(110px,22vh,170px);border:0;border-radius:20px;color:#fff;font:700 26px inherit;font-family:inherit;cursor:pointer;touch-action:none}
 .pedal.rem{background:#b91c1c}.pedal.gas{background:#15803d}
 .pedal:active,.pedal.on{filter:brightness(1.35);transform:scale(.97)}
+.notif-s{position:absolute;bottom:28px;left:calc(50% + 336px);width:300px;transform:translateX(150%);transition:transform .3s cubic-bezier(.2,1.2,.4,1);background:#fff;color:#18181b;border-radius:20px;padding:16px 20px;font-size:20px;box-shadow:0 14px 40px #000a;z-index:2;display:flex;gap:14px;align-items:center}
+.notif-s.show{transform:translateX(0)}
+.notif-s small{display:block;color:#71717a;font-size:16px}
+@media(max-width:1050px){.notif-s{left:auto;right:24px;bottom:calc(clamp(110px,22vh,170px) + 44px);width:min(80vw,320px)}}
