@@ -50,8 +50,8 @@ function Sim({ ronde, notif, onDone, onClose }) {
   const gasUp = () => { R.current.gas = false; setGasOn(false) }
   const rem = () => {
     const r = R.current
-    if (r.ph === 'drive') { clear(); r.brake = true; go('early') }
-    else if (r.ph === 'red') { r.brake = true; setMs(Math.round(performance.now() - r.tRed)); go('done') }
+    if (r.ph === 'drive') { clear(); r.brake = true; setShowN(false); setShowN2(false); go('early') }
+    else if (r.ph === 'red') { r.brake = true; setShowN(false); setShowN2(false); setMs(Math.round(performance.now() - r.tRed)); go('done') }
   }
   const ulang = () => {
     clear(); Object.assign(R.current, { gas: false, brake: false, speed: 0 })
