@@ -1,4 +1,3 @@
-// TODO tim: ganti dengan berita ASLI. Salin judul, tanggal, media, dan link dari artikelnya langsung.
 export const berita = [
   {
     judul: 'Dugaan Awal Truk Tersangkut JPO di Tendean Jaksel: Sopir Main HP Saat Nyetir',
@@ -39,7 +38,7 @@ export const berita = [
     judul: 'Sopir truk dihukum atas tewasnya seorang ayah dan dua anaknya, jaksa: ia terdistraksi ponsel',
     ringkasan: 'Seorang sopir truk komersial di Pennsylvania, Amerika Serikat, dinyatakan bersalah atas kecelakaan di jalan tol yang menewaskan tiga orang dalam satu keluarga: ayah dan kedua anaknya. Jaksa menyatakan ia terdistraksi oleh ponselnya saat mengemudi.',
     sumber: 'NBC10 Philadelphia (Amerika Serikat)',
-    tanggal: '06-08-2006',
+    tanggal: '06-08-2026',
     url: 'https://www.nbcphiladelphia.com/news/local/philadelphia-fed-ex-truck-driver-convicted-killing-father-children-districted-driving-crash/4444370/',
 
   },
