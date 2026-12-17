@@ -42,19 +42,5 @@ export const berita = [
     url: 'https://www.nbcphiladelphia.com/news/local/philadelphia-fed-ex-truck-driver-convicted-killing-father-children-districted-driving-crash/4444370/',
 
   },
-  {
-    judul: 'Sopir mengirim puluhan pesan Snapchat saat menyetir, seorang ayah tewas dan anaknya cedera otak permanen',
-    ringkasan: 'Di Victoria, Australia, seorang pengemudi berusia 23 tahun mengirim 44 pesan Snapchat (total 85 pesan terkirim dan diterima) dalam perjalanan 12 km dengan kecepatan 100 km/jam, lalu menabrak seorang ayah yang baru menjemput anaknya. Sang ayah meninggal, anaknya (6 tahun) mengalami cedera otak permanen. Hakim menyebutnya "ketidakwaspadaan ekstrem" dan menjatuhkan hukuman hingga 9 tahun 8 bulan.',
-    sumber: 'AAP News (Australia)',
-    tanggal: '17-07-2025',
-    url: 'https://aapnews.aap.com.au/news/extreme-inattention-deadly-driver-sent-44-snapchats',
-  },
-  {
-    judul: 'Sopir truk menatap ponsel, melintasi marka tengah dan menewaskan pengemudi dari arah berlawanan',
-    ringkasan: 'Di dekat Rotorua, Selandia Baru, seorang sopir truk asal Taupo melihat ponselnya, melewati garis tengah jalan, dan menabrak kendaraan dari arah berlawanan hingga pengemudinya meninggal. Keluarga korban menyebut dampaknya sangat besar bagi mereka.',
-    sumber: 'Rotorua Daily Post / NZ Herald (Selandia Baru)',
-    tanggal: '02-09-2025',
-    url: 'https://www.nzherald.co.nz/rotorua-daily-post/news/rotorua-fatal-crash-taupo-truck-driver-was-using-phone-when-he-killed-oncoming-driver/WGHB4FP6QFATFCSPESIVM4T33I',
-  },
   // tambah sesuai kebutuhan
 ]
